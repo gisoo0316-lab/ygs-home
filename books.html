@@ -29,7 +29,8 @@
 {"@type":"ListItem","position":11,"item":{"@type":"Book","name":"비상식적 성공 법칙","author":{"@type":"Person","name":"간다 마사노리"},"genre":"자기계발"}},
 {"@type":"ListItem","position":12,"item":{"@type":"Book","name":"역행자","author":{"@type":"Person","name":"자청"},"genre":"자기계발"}},
 {"@type":"ListItem","position":13,"item":{"@type":"Book","name":"원씽","author":[{"@type":"Person","name":"게리 켈러"},{"@type":"Person","name":"제이 파파산"}],"genre":"자기계발"}},
-{"@type":"ListItem","position":14,"item":{"@type":"Book","name":"딱 1년만 미쳐라","author":{"@type":"Person","name":"리치파카(강연주)"},"genre":"자기계발"}}
+{"@type":"ListItem","position":14,"item":{"@type":"Book","name":"딱 1년만 미쳐라","author":{"@type":"Person","name":"리치파카(강연주)"},"genre":"자기계발"}},
+{"@type":"ListItem","position":15,"item":{"@type":"Book","name":"당신의 공간은 영원한가","author":{"@type":"Person","name":"양진석"},"genre":"공간·도시"}}
 ]}
 </script>
 <style>
@@ -80,9 +81,10 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .g-lit .spine{background:var(--burgundy)}
 .g-money .spine{background:var(--orange)}
 .g-self .spine{background:var(--navy)}
+.g-space .spine{background:var(--wasabi);color:var(--navy)}
 .info{padding:18px 18px 16px;display:flex;flex-direction:column;flex:1}
 .gl{font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
-.g-lit .gl{color:var(--burgundy)}.g-money .gl{color:var(--orange)}.g-self .gl{color:var(--navy)}
+.g-lit .gl{color:var(--burgundy)}.g-money .gl{color:var(--orange)}.g-self .gl{color:var(--navy)}.g-space .gl{color:var(--navy)}
 .info h2{font-size:20px;color:var(--navy);margin:0 0 2px;line-height:1.35}
 .au{font-size:14px;color:var(--sub);margin-bottom:10px}
 .one{font-size:15px;color:#333;flex:1;margin:0 0 14px}
@@ -95,7 +97,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .dim.open{display:flex}
 .panel{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:88vh;overflow:auto;position:relative}
 .ph{padding:26px 28px 20px;background:var(--pink-l);border-bottom:4px solid var(--pink)}
-.ph.g-money{border-bottom-color:var(--orange)}.ph.g-self{border-bottom-color:var(--navy)}.ph.g-lit{border-bottom-color:var(--burgundy)}
+.ph.g-money{border-bottom-color:var(--orange)}.ph.g-self{border-bottom-color:var(--navy)}.ph.g-lit{border-bottom-color:var(--burgundy)}.ph.g-space{border-bottom-color:var(--wasabi)}
 .ph .gl{margin-bottom:4px}
 .ph h3{font-family:'Noto Serif KR',serif;font-size:28px;color:var(--navy);margin:0 0 4px;line-height:1.3}
 .ph .au{margin:0}
@@ -143,10 +145,11 @@ footer p{margin:0 0 4px}
 
 <main class="wrap">
 <div class="genres" role="tablist" aria-label="장르 선택">
-<button class="on" data-g="all">전체<span class="n">14</span></button>
+<button class="on" data-g="all">전체<span class="n">15</span></button>
 <button data-g="lit">인문·문학<span class="n">7</span></button>
 <button data-g="money">돈과 부<span class="n">3</span></button>
 <button data-g="self">자기계발<span class="n">4</span></button>
+<button data-g="space">공간·도시<span class="n">1</span></button>
 </div>
 <p class="count" id="count">전체 10권</p>
 
@@ -504,6 +507,31 @@ footer p{margin:0 0 4px}
 </div>
 </article>
 
+<article class="book g-space" data-g="space" tabindex="0">
+<div class="spine">당신의 공간은 영원한가</div>
+<div class="info">
+<div class="gl">공간·도시</div>
+<h2>당신의 공간은 영원한가</h2>
+<div class="au">양진석 · 2026</div>
+<p class="one">사람이 다시 찾는 공간에는 예쁜 사진이 아니라 태도가 있다</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">같은 돈을 내는데, 왜 어떤 가게는 오래 머물고 싶고 어떤 가게는 금방 나오고 싶을까?</p>
+<div class="quote"><span class="ql">저자가 소개한 책의 문장 · 출간 대담에서</span><p class="qt">"한 번 가면 취향이지만, 계속 가게 되면 문화가 된다."</p><p class="qn">상가와 동네가 살아나는 조건을 한 줄로 줄인 말. 사진 한 장보다 재방문이 중요하다는 뜻이다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>저자는 MBC 〈러브하우스〉로 알려진 건축가로, 30년 넘게 세계 도시를 다니며 "사람이 다시 찾는 공간의 원리"를 모았다.</li>
+<li>1부는 트렌드보다 작동 원리를 보라고 말한다. 핵심 단어는 "태도"다. 운영자의 태도, 손님의 태도, 공간이 사람을 대하는 태도가 맞아야 다시 찾게 된다.</li>
+<li>잡지에서 본 장면을 그대로 옮겨 놓은 공간은 좋은 공간이 아니라고 본다. 낮은 입구를 지나 높은 공간이 열리듯, 리듬과 반전이 있는 공간이 기억에 남는다.</li>
+<li>2부는 사람이 왜 그곳으로 가는지 묻는다. 하루 10잔만 내리는 도쿄 시모키타자와의 다섯 평 카페, 50년에 걸쳐 천천히 지어 임대료를 함부로 올리지 않은 다이칸야마 힐사이드 테라스를 예로 든다.</li>
+<li>3부는 도시의 미래를 "보존이냐 개발이냐"로 가르지 말자고 한다. 석탄 창고 자리에 예술학교·주거·호텔·구글이 함께 들어선 런던 킹스크로스처럼 복합개발을 보는 눈을 제안한다.</li>
+<li>오래된 동네에 쌓인 시간의 층, 곧 "켜"를 지우지 않는 것이 도시를 오래 살게 한다고 본다. 서울 성수동이 그 켜가 아직 남은 드문 동네라고 말한다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 동네와 건물이 왜 뜨고 지는지, 사람이 다시 찾는 공간의 조건이 궁금할 때</p>
+</div>
+</article>
+
 </div>
 
 <p class="note">요약은 책 내용을 바탕으로 새로 정리한 것이며 원문을 옮긴 것이 아닙니다. 연도는 원서 출간 기준입니다. 인용 문장 위 작은 글씨로 책 속 문장인지, 뜻을 살려 정리한 문장인지 구분했습니다.</p>
@@ -527,7 +555,7 @@ footer p{margin:0 0 4px}
 <script>
 (function(){
  var btns=document.querySelectorAll('.genres button'),books=document.querySelectorAll('.book'),cnt=document.getElementById('count');
- var names={all:'전체',lit:'인문·문학',money:'돈과 부',self:'자기계발'};
+ var names={all:'전체',lit:'인문·문학',money:'돈과 부',self:'자기계발',space:'공간·도시'};
  btns.forEach(function(b){b.addEventListener('click',function(){
   btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
   var g=b.dataset.g,n=0;
