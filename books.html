@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>책 브리핑 | 장르별 추천 책과 핵심 요약 - ㈜와이지에스</title>
+<meta name="description" content="장르별로 고른 추천 책과 핵심 요약. 인문·문학, 돈과 부, 자기계발 분야의 책을 한 줄 메시지와 핵심 요약으로 정리했습니다.">
+<link rel="canonical" href="https://ygs-home.co.kr/books.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="책 브리핑 | 장르별 추천 책과 핵심 요약">
+<meta property="og:description" content="인문·문학, 돈과 부, 자기계발. 장르를 고르면 추천 책과 핵심 요약이 나옵니다.">
+<meta property="og:url" content="https://ygs-home.co.kr/books.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"책 브리핑 - 장르별 추천 책","url":"https://ygs-home.co.kr/books.html",
+"itemListElement":[
+{"@type":"ListItem","position":1,"item":{"@type":"Book","name":"이방인","author":{"@type":"Person","name":"알베르 카뮈"},"genre":"인문·문학"}},
+{"@type":"ListItem","position":2,"item":{"@type":"Book","name":"그리스인 조르바","author":{"@type":"Person","name":"니코스 카잔차키스"},"genre":"인문·문학"}},
+{"@type":"ListItem","position":3,"item":{"@type":"Book","name":"죄와 벌","author":{"@type":"Person","name":"표도르 도스토옙스키"},"genre":"인문·문학"}},
+{"@type":"ListItem","position":4,"item":{"@type":"Book","name":"나르치스와 골드문트","author":{"@type":"Person","name":"헤르만 헤세"},"genre":"인문·문학"}},
+{"@type":"ListItem","position":5,"item":{"@type":"Book","name":"희랍어 시간","author":{"@type":"Person","name":"한강"},"genre":"인문·문학"}},
+{"@type":"ListItem","position":6,"item":{"@type":"Book","name":"웰씽킹","author":{"@type":"Person","name":"켈리 최"},"genre":"돈과 부"}},
+{"@type":"ListItem","position":7,"item":{"@type":"Book","name":"부의 해답","author":[{"@type":"Person","name":"존 아사라프"},{"@type":"Person","name":"머레이 스미스"}],"genre":"돈과 부"}},
+{"@type":"ListItem","position":8,"item":{"@type":"Book","name":"비상식적 성공 법칙","author":{"@type":"Person","name":"간다 마사노리"},"genre":"자기계발"}},
+{"@type":"ListItem","position":9,"item":{"@type":"Book","name":"역행자","author":{"@type":"Person","name":"자청"},"genre":"자기계발"}},
+{"@type":"ListItem","position":10,"item":{"@type":"Book","name":"원씽","author":[{"@type":"Person","name":"게리 켈러"},{"@type":"Person","name":"제이 파파산"}],"genre":"자기계발"}}
+]}
+</script>
+<style>
+:root{
+ --pink:#D8A7A1;      /* 인디핑크 */
+ --pink-l:#F7ECE9;
+ --wasabi:#A3B565;    /* 와사비 연두 */
+ --wasabi-l:#EEF2DE;
+ --orange:#E07A34;
+ --burgundy:#3E0B14;  /* 검은빛 버건디 */
+ --navy:#1D2A47;
+ --sub:#5B6170;--line:#E7E1DE;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#222;background:#FBF3F1;line-height:1.65;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* 상단 */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px}
+.hd img{height:30px;display:block}
+.hd nav{display:flex;gap:22px;font-size:15px;font-weight:500;color:var(--navy)}
+.hd nav a.on{color:var(--orange);font-weight:700}
+@media(max-width:640px){.hd nav{gap:14px;font-size:14px}.hd nav .hide-m{display:none}}
+
+/* 머리 영역 */
+.hero{background:linear-gradient(120deg,#EFD3CE 0%,var(--pink-l) 50%,#DDE6BE 100%);padding:52px 0 40px;border-bottom:1px solid var(--line)}
+.hero .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--burgundy);border-bottom:2px solid var(--orange);padding-bottom:2px;margin-bottom:14px}
+.hero h1{font-family:'Noto Serif KR',serif;font-size:38px;line-height:1.3;color:var(--navy);margin:0 0 12px}
+.hero p{font-size:17px;color:var(--sub);margin:0;max-width:640px}
+@media(max-width:640px){.hero{padding:36px 0 28px}.hero h1{font-size:28px}.hero p{font-size:15px}}
+
+/* 장르 선택 */
+.genres{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 8px}
+.genres button{font:inherit;font-size:15px;font-weight:700;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:.15s}
+.genres button:hover{border-color:var(--wasabi)}
+.genres button.on{background:var(--wasabi);border-color:var(--wasabi);color:var(--navy)}
+.genres button .n{font-weight:500;opacity:.7;margin-left:4px}
+.count{font-size:14px;color:var(--sub);margin:6px 0 18px}
+
+/* 책 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:30px}
+.book{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;cursor:pointer;transition:.18s;text-align:left;font:inherit;padding:0;width:100%}
+.book:hover{transform:translateY(-3px);border-color:var(--pink);box-shadow:0 10px 24px rgba(62,11,20,.10)}
+.spine{width:74px;flex:none;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:'Noto Serif KR',serif;font-weight:700;font-size:17px;color:#fff;letter-spacing:.06em;padding:14px 0}
+.g-lit .spine{background:var(--burgundy)}
+.g-money .spine{background:var(--orange)}
+.g-self .spine{background:var(--navy)}
+.info{padding:18px 18px 16px;display:flex;flex-direction:column;flex:1}
+.gl{font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+.g-lit .gl{color:var(--burgundy)}.g-money .gl{color:var(--orange)}.g-self .gl{color:var(--navy)}
+.info h2{font-size:20px;color:var(--navy);margin:0 0 2px;line-height:1.35}
+.au{font-size:14px;color:var(--sub);margin-bottom:10px}
+.one{font-size:15px;color:#333;flex:1;margin:0 0 14px}
+.more{font-size:14px;font-weight:700;color:var(--navy);border-top:1px dashed var(--line);padding-top:10px}
+.more span{border-bottom:3px solid var(--pink)}
+.book .detail{display:none}
+
+/* 요약 창 */
+.dim{position:fixed;inset:0;background:rgba(29,42,71,.45);display:none;z-index:50;align-items:center;justify-content:center;padding:18px}
+.dim.open{display:flex}
+.panel{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:88vh;overflow:auto;position:relative}
+.ph{padding:26px 28px 20px;background:var(--pink-l);border-bottom:4px solid var(--pink)}
+.ph.g-money{border-bottom-color:var(--orange)}.ph.g-self{border-bottom-color:var(--navy)}.ph.g-lit{border-bottom-color:var(--burgundy)}
+.ph .gl{margin-bottom:4px}
+.ph h3{font-family:'Noto Serif KR',serif;font-size:28px;color:var(--navy);margin:0 0 4px;line-height:1.3}
+.ph .au{margin:0}
+.pb{padding:22px 28px 28px}
+.hook{font-family:'Noto Serif KR',serif;font-size:21px;font-weight:700;color:var(--burgundy);line-height:1.45;margin:0 0 18px}
+.quote{background:var(--wasabi-l);border-left:5px solid var(--wasabi);border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 22px}
+.ql{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--navy);border-radius:4px;padding:2px 8px;margin-bottom:8px}
+.qt{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:700;color:var(--navy);margin:0 0 6px;line-height:1.5}
+.qn{font-size:14px;color:var(--sub);margin:0}
+.msg{font-size:17px;font-weight:700;color:var(--burgundy);background:var(--wasabi-l);border-left:5px solid var(--wasabi);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 20px}
+.pb h4{font-size:15px;color:var(--navy);margin:0 0 8px;letter-spacing:.02em}
+.pb ol{margin:0 0 20px;padding-left:22px}
+.pb ol li{font-size:16px;margin-bottom:8px}
+.pb ol li::marker{color:var(--orange);font-weight:700}
+.for{font-size:15px;background:#FAF7F6;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0}
+.for b{color:var(--orange)}
+.close{position:absolute;top:14px;right:14px;font:inherit;font-size:14px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--navy)}
+
+footer{background:var(--navy);color:#C9CEDA;font-size:13px;padding:26px 0;margin-top:20px}
+footer p{margin:0 0 4px}
+.note{font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding:16px 0 0;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap hd">
+<a href="index.html" aria-label="와이지에스 처음으로"><img src="logo2.png" alt="YGS 와이지에스"></a>
+<nav>
+<a href="index.html" class="hide-m">처음으로</a>
+<a href="news.html">부동산 브리핑</a>
+<a href="books.html" class="on">책 브리핑</a>
+<a href="find.html">내집찾기</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap">
+<div class="tag">BOOK BRIEFING</div>
+<h1>한 권의 책이<br>생각의 방향을 바꿉니다</h1>
+<p>장르를 고르고 책을 누르면 한 줄 메시지와 핵심 요약이 나옵니다. 읽기 전에 미리 보고, 읽은 뒤에 다시 떠올리는 용도로 정리했습니다.</p>
+</div>
+</section>
+
+<main class="wrap">
+<div class="genres" role="tablist" aria-label="장르 선택">
+<button class="on" data-g="all">전체<span class="n">10</span></button>
+<button data-g="lit">인문·문학<span class="n">5</span></button>
+<button data-g="money">돈과 부<span class="n">2</span></button>
+<button data-g="self">자기계발<span class="n">3</span></button>
+</div>
+<p class="count" id="count">전체 10권</p>
+
+<div class="grid" id="grid">
+
+<!-- 인문·문학 -->
+<article class="book g-lit" data-g="lit" tabindex="0">
+<div class="spine">이방인</div>
+<div class="info">
+<div class="gl">인문·문학</div>
+<h2>이방인</h2>
+<div class="au">알베르 카뮈 · 1942</div>
+<p class="one">세상이 기대하는 대로 울지 않은 한 남자가 '이방인'으로 단죄되는 이야기</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">엄마 장례식에서 울지 않았다는 이유로 사형을 받을 수 있을까?</p>
+<div class="quote"><span class="ql">책 속 문장 · 첫 문장</span><p class="qt">"오늘 엄마가 죽었다."</p><p class="qn">감정을 꾸미지 않는 주인공을 단 한 줄로 보여 주는, 문학사에서 가장 유명한 첫 문장 가운데 하나다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>알제리의 평범한 회사원 뫼르소는 양로원에서 어머니가 돌아가셨다는 전보를 받는다. 장례식에서 그는 울지 않고, 관 앞에서 담배를 피우고 커피를 마신다.</li>
+<li>장례식 다음 날 그는 바다에서 옛 동료 마리를 만나 수영을 하고 영화를 보며 아무렇지 않게 하루를 보낸다.</li>
+<li>이웃 레몽의 다툼에 얽혀 들어가고, 뜨거운 햇빛이 내리쬐던 해변에서 아랍인을 총으로 쏜다. 왜 그랬느냐는 물음에 그는 "햇빛 때문"이라고 답한다.</li>
+<li>재판에서 검사는 살인 동기보다 장례식 날의 태도를 집요하게 파고든다. 사람들은 그를 감정 없는 괴물로 보고, 결국 사형이 선고된다.</li>
+<li>감옥에서 신부가 회개를 권하지만 그는 거부한다. 죽음을 앞두고서야 무심한 세상 속에서 오히려 마음의 평온을 느낀다.</li>
+<li>사회가 정해 준 감정 표현을 따르지 않는 사람을 세상이 얼마나 쉽게 '이방인'으로 만드는지 보여 주는 소설이다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 나와 다른 사람을 쉽게 판단하게 될 때</p>
+</div>
+</article>
+
+<article class="book g-lit" data-g="lit" tabindex="0">
+<div class="spine">그리스인 조르바</div>
+<div class="info">
+<div class="gl">인문·문학</div>
+<h2>그리스인 조르바</h2>
+<div class="au">니코스 카잔차키스 · 1946</div>
+<p class="one">책으로만 세상을 배운 '나'가 온몸으로 사는 조르바를 만나 삶을 다시 배운다</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">책 백 권을 읽은 사람보다 춤 한 번 출 줄 아는 사람이 더 자유로울 수 있을까?</p>
+<div class="quote"><span class="ql">작가의 묘비명 · 책 밖의 문장</span><p class="qt">"나는 아무것도 바라지 않는다. 나는 아무것도 두려워하지 않는다. 나는 자유다."</p><p class="qn">카잔차키스가 크레타섬 무덤에 남긴 글. 조르바가 온몸으로 보여 준 삶의 태도를 그대로 압축한 문장이다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>책과 사상에 묻혀 살던 젊은 작가 '나'는 생각만 하는 삶에서 벗어나고 싶어, 크레타섬에서 갈탄 광산을 열기로 한다.</li>
+<li>항구에서 만난 60대 떠돌이 조르바를 현장 책임자로 데려간다. 그는 현악기 산투르를 켜고, 마음이 벅차오르면 말 대신 춤을 춘다.</li>
+<li>조르바는 먹을 때, 일할 때, 사랑할 때 그 순간에 전부를 건다. 지난 일을 후회하거나 앞일을 걱정하느라 지금을 낭비하지 않는다.</li>
+<li>'나'는 마을에서 벌어진 비극과 사람들의 잔인함 앞에서도 머뭇거리기만 하는 자신을 돌아보게 된다.</li>
+<li>조르바가 공들여 만든 산비탈 운반 장치는 시운전 날 무너지고, 사업은 그대로 끝난다.</li>
+<li>모든 것을 잃은 그 자리에서 '나'는 조르바에게 춤을 가르쳐 달라고 한다. 그리고 처음으로 자유를 느낀다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 걱정과 계산 때문에 지금을 놓치고 있다고 느낄 때</p>
+</div>
+</article>
+
+<article class="book g-lit" data-g="lit" tabindex="0">
+<div class="spine">죄와 벌</div>
+<div class="info">
+<div class="gl">인문·문학</div>
+<h2>죄와 벌</h2>
+<div class="au">표도르 도스토옙스키 · 1866</div>
+<p class="one">'큰 뜻을 위해서라면 죄도 허락된다'고 믿은 청년이 양심 앞에 무너지는 이야기</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">쓸모없다고 여긴 한 사람을 죽여 여러 사람을 살린다면, 그건 죄일까?</p>
+<div class="quote"><span class="ql">책 속 문장 · 우리말로 옮김</span><p class="qt">"내가 죽인 건 노파가 아니라 나 자신이었다."</p><p class="qn">주인공이 소냐에게 죄를 털어놓으며 하는 말. 이 소설 전체가 이 한 문장으로 모인다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>페테르부르크의 가난한 전직 대학생 라스콜니코프는 '비범한 사람은 큰 목적을 위해 도덕을 넘어설 수 있다'는 이론을 품는다.</li>
+<li>그는 남의 돈으로 배를 불린다고 여긴 전당포 노파를 도끼로 살해하고, 우연히 들어온 노파의 여동생까지 죽이고 만다.</li>
+<li>증거는 없지만 그는 열병과 공포에 시달린다. 예심판사 포르피리는 증거 대신 심리전으로 그를 조여 온다.</li>
+<li>가족을 위해 몸을 팔며 사는 소냐는 그에게 광장에 나가 땅에 입을 맞추고 죄를 고백하라고 말한다.</li>
+<li>결국 자수한 그는 시베리아로 유형을 떠나고, 그곳까지 따라온 소냐의 사랑 안에서 비로소 새 삶을 시작한다.</li>
+<li>그럴듯한 이론과 명분이 사람의 양심을 이길 수 없다는 것을, 범인의 머릿속을 따라가며 보여 주는 심리 소설이다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 옳고 그름과 인간의 본성을 깊이 생각해 보고 싶을 때</p>
+</div>
+</article>
+
+<article class="book g-lit" data-g="lit" tabindex="0">
+<div class="spine">나르치스와 골드문트</div>
+<div class="info">
+<div class="gl">인문·문학</div>
+<h2>나르치스와 골드문트</h2>
+<div class="au">헤르만 헤세 · 1930</div>
+<p class="one">이성의 길과 감성의 길, 정반대인 두 친구가 각자 진리를 찾아가는 이야기</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">평생 한자리를 지킨 사람과 평생 떠돈 사람, 누가 더 잘 살았을까?</p>
+<div class="quote"><span class="ql">핵심 문장 · 뜻을 살려 정리</span><p class="qt">"생각으로 사는 사람과 사랑으로 사는 사람은 서로의 반쪽이다."</p><p class="qn">두 주인공이 끝내 서로를 필요로 했던 이유를 한 문장으로 정리했다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>중세 독일의 마리아브론 수도원. 젊은 교사 수도사 나르치스와 소년 골드문트가 스승과 제자로 만난다.</li>
+<li>나르치스는 골드문트가 수도원에 맞는 사람이 아니라 사랑과 감각, 예술로 살아갈 사람이라는 것을 먼저 알아본다.</li>
+<li>수도원을 떠난 골드문트는 여러 여인을 만나고, 떠돌며 굶주림과 흑사병, 죽음을 몸으로 겪는다.</li>
+<li>그러다 한 성모상에 마음을 빼앗겨 조각가의 길에 들어서고, 길 위에서 본 얼굴들을 나무에 새긴다.</li>
+<li>세월이 흘러 목숨을 잃을 위기에 처한 골드문트를 수도원장이 된 나르치스가 구해 내고, 둘은 다시 한곳에서 지낸다.</li>
+<li>마지막에 골드문트는 '어머니를 모르는 당신은 어떻게 죽겠느냐'는 물음을 남긴다. 이성과 감성 어느 한쪽만으로는 온전한 삶이 되지 않는다는 이야기다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 안정과 도전 사이에서 내 길을 고민할 때</p>
+</div>
+</article>
+
+<article class="book g-lit" data-g="lit" tabindex="0">
+<div class="spine">희랍어 시간</div>
+<div class="info">
+<div class="gl">인문·문학</div>
+<h2>희랍어 시간</h2>
+<div class="au">한강 · 2011</div>
+<p class="one">말을 잃어 가는 여자와 빛을 잃어 가는 남자가 희랍어 교실에서 서로를 알아본다</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">말을 잃은 사람과 빛을 잃어 가는 사람이 만나면 어떤 대화를 나눌 수 있을까?</p>
+<div class="quote"><span class="ql">핵심 문장 · 뜻을 살려 정리</span><p class="qt">"무언가를 잃어 본 사람만이 다른 사람의 상실을 알아본다."</p><p class="qn">두 주인공이 말과 눈 대신 마음으로 서로를 알아보는 과정을 한 문장으로 정리했다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>이혼 뒤 어린 아들의 양육권을 잃은 여자는 어느 날 말을 하지 못하게 된다. 어린 시절에도 한 번 말을 잃었던 적이 있다.</li>
+<li>다시 말을 되찾고 싶어서, 이제는 아무도 쓰지 않는 고대 희랍어 강좌에 등록한다.</li>
+<li>강사인 남자는 오래 독일에서 살다 돌아왔고, 유전병으로 시력을 점점 잃어 가고 있다.</li>
+<li>소설은 두 사람의 목소리를 번갈아 따라가며, 각자 안고 있는 상처와 외로움을 조용히 꺼내 놓는다.</li>
+<li>어느 밤 강의실에서 사고가 일어나고, 말하지 못하는 여자와 잘 보지 못하는 남자 사이에 손끝으로 나누는 대화가 시작된다.</li>
+<li>큰 사건보다 한 사람의 작은 고통을 들여다보는 한강의 문장이 돋보인다. 작가는 2024년 노벨문학상을 받았다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 조용히 마음을 다독여 줄 책이 필요할 때</p>
+</div>
+</article>
+
+<!-- 돈과 부 -->
+<article class="book g-money" data-g="money" tabindex="0">
+<div class="spine">웰씽킹</div>
+<div class="info">
+<div class="gl">돈과 부</div>
+<h2>웰씽킹</h2>
+<div class="au">켈리 최 · 2021</div>
+<p class="one">부는 돈보다 생각과 습관에서 먼저 만들어진다</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">빚더미에서 다시 일어나 유럽의 도시락 사업가가 된 사람은 무엇부터 바꿨을까?</p>
+<div class="quote"><span class="ql">핵심 문장 · 뜻을 살려 정리</span><p class="qt">"부자가 되고 싶다면 부자처럼 생각하는 것부터 시작하라."</p><p class="qn">책 제목 '웰씽킹(부를 만드는 생각)'이 말하는 바를 한 문장으로 정리했다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>저자 켈리 최는 프랑스에서 첫 사업에 실패해 큰 빚을 지고, 삶을 놓고 싶을 만큼 무너졌던 경험이 있다.</li>
+<li>다시 일어서기 위해 부자들의 책을 읽고 그들의 생각과 습관을 그대로 따라 하기로 결심한다. 이것이 '웰씽킹'의 출발이다.</li>
+<li>이후 유럽에서 초밥 도시락 브랜드 '켈리델리'를 세워 큰 기업으로 키워 냈다.</li>
+<li>부를 만드는 생각의 뿌리로 목표를 분명하게 정하기, 이미 이룬 것처럼 그려 보기(시각화), 스스로에게 하는 다짐(확언)을 꼽는다.</li>
+<li>일찍 일어나기, 운동, 독서처럼 매일 반복하는 작은 습관이 결국 큰 차이를 만든다고 강조한다.</li>
+<li>돈 자체가 목표가 아니라, 내가 원하는 삶을 위한 도구라는 관점을 끝까지 놓지 않는다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 돈 공부를 처음 시작하거나 마음을 다잡고 싶을 때</p>
+</div>
+</article>
+
+<article class="book g-money" data-g="money" tabindex="0">
+<div class="spine">부의 해답</div>
+<div class="info">
+<div class="gl">돈과 부</div>
+<h2>부의 해답</h2>
+<div class="au">존 아사라프 · 머레이 스미스 · 원제 The Answer</div>
+<p class="one">원하는 결과를 얻으려면 머릿속 믿음부터 바꿔야 한다</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">똑같이 노력하는데 왜 누구는 되고 누구는 안 될까?</p>
+<div class="quote"><span class="ql">핵심 문장 · 뜻을 살려 정리</span><p class="qt">"결과를 바꾸려면 먼저 머릿속 믿음부터 바꿔야 한다."</p><p class="qn">행동보다 앞에 있는 '믿음'을 다루는 이 책의 출발점을 한 문장으로 정리했다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>저자 존 아사라프는 가난한 거리의 소년에서 여러 회사를 세운 사업가가 된 인물이고, 공동 저자 머레이 스미스도 사업가다.</li>
+<li>사람은 머리로 판단한다고 믿지만, 실제로는 무의식에 새겨진 오래된 믿음이 행동을 정한다고 본다.</li>
+<li>그래서 '나는 안 된다'는 낡은 믿음을 찾아내고, 원하는 모습을 반복해 그려 보며 새로운 믿음으로 바꾸는 훈련을 제시한다.</li>
+<li>생각으로만 끝나지 않도록 목표를 숫자와 기한으로 정하고 매일 점검하라고 권한다.</li>
+<li>후반부는 사업을 키우는 실무, 즉 고객을 정하고 알리고 파는 구조를 갖추는 방법을 다룬다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 알면서도 행동이 잘 바뀌지 않을 때</p>
+</div>
+</article>
+
+<!-- 자기계발 -->
+<article class="book g-self" data-g="self" tabindex="0">
+<div class="spine">비상식적 성공 법칙</div>
+<div class="info">
+<div class="gl">자기계발</div>
+<h2>비상식적 성공 법칙</h2>
+<div class="au">간다 마사노리 · 일본 2002, 국내 2022</div>
+<p class="one">상식적인 성공법칙이 왜 통하지 않는지 묻고, 거꾸로 가는 8가지 습관을 제시한다</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">하고 싶은 일을 찾지 말고, 하기 싫은 일부터 적으라고?</p>
+<div class="quote"><span class="ql">핵심 문장 · 뜻을 살려 정리</span><p class="qt">"하기 싫은 일을 먼저 적어라. 그 반대편에 진짜 원하는 것이 있다."</p><p class="qn">이 책이 제시하는 첫 번째 습관을 한 문장으로 정리했다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>일본의 마케팅 컨설턴트 간다 마사노리의 대표작으로, 2002년 일본에서 나와 50만 부 넘게 팔렸다.</li>
+<li>'착하게, 성실하게, 모두에게 잘하라'는 상식적인 성공 법칙이 왜 실제로는 잘 통하지 않는지부터 따진다.</li>
+<li>첫 번째 습관은 하기 싫은 일 목록 만들기다. 싫은 것을 지우다 보면 내가 원하는 방향이 선명해진다.</li>
+<li>목표는 종이에 적고 자주 보며, 잠들기 전과 아침에 되새겨 무의식에 새기라고 한다.</li>
+<li>모든 사람에게 좋은 사람이 되려 하지 말고, 내 일에 도움이 되는 사람과 고객에게 힘을 모으라고 말한다.</li>
+<li>성공에는 그림자도 따른다며, 그 대가까지 각오하라고 솔직하게 경고한다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 열심히는 하는데 성과가 안 나온다고 느낄 때</p>
+</div>
+</article>
+
+<article class="book g-self" data-g="self" tabindex="0">
+<div class="spine">역행자</div>
+<div class="info">
+<div class="gl">자기계발</div>
+<h2>역행자</h2>
+<div class="au">자청 · 2022</div>
+<p class="one">남들이 가는 길을 거슬러 경제적 자유를 얻는 7단계 모델</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">대부분의 사람이 평범하게 사는 이유가 '본능' 때문이라면?</p>
+<div class="quote"><span class="ql">핵심 문장 · 뜻을 살려 정리</span><p class="qt">"본능이 시키는 대로만 살면 평범하게 끝난다. 거슬러야 자유가 온다."</p><p class="qn">책 제목 '역행자'가 말하는 바를 한 문장으로 정리했다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>저자 자청은 외모, 공부, 돈 어느 것도 내세울 게 없던 20대 초반을 보낸 뒤 독서와 글쓰기로 여러 사업을 일군 사람이다.</li>
+<li>사람은 대부분 타고난 본능과 습관이 시키는 대로 사는 '순리자'이고, 이를 거스르는 소수만 '역행자'가 된다고 본다.</li>
+<li>역행자가 되는 7단계를 제시한다. 첫 단계는 '자의식 해체', 즉 내 자존심을 지키려 핑계를 대는 마음을 내려놓는 것이다.</li>
+<li>'유전자 오작동'이라는 표현으로, 원시시대에 맞춰진 본능이 오늘날에는 오히려 판단을 그르친다고 설명한다.</li>
+<li>기본 훈련으로 '22전략', 즉 2년 동안 하루 2시간 책 읽고 글 쓰기를 권한다.</li>
+<li>최종 목표는 시간과 돈에 끌려다니지 않는 경제적 자유다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 새로운 일을 시작하려는데 자신감이 부족할 때</p>
+</div>
+</article>
+
+<article class="book g-self" data-g="self" tabindex="0">
+<div class="spine">원씽</div>
+<div class="info">
+<div class="gl">자기계발</div>
+<h2>원씽</h2>
+<div class="au">게리 켈러 · 제이 파파산 · 2013</div>
+<p class="one">해야 할 일은 많아도, 정말 중요한 일은 단 하나다</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">할 일 목록이 길수록 성과가 줄어드는 이유는?</p>
+<div class="quote"><span class="ql">책의 핵심 질문 · 뜻을 살려 옮김</span><p class="qt">"이것 하나만 하면 나머지가 쉬워지거나 필요 없어지는 일은 무엇인가?"</p><p class="qn">저자가 매일 스스로에게 던지라고 권하는 질문. 책 전체가 이 질문 하나로 이어진다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>저자 게리 켈러는 미국의 대형 부동산 중개회사 '켈러 윌리엄스'를 함께 세운 사람이다.</li>
+<li>성공한 사람들은 많은 일을 한 것이 아니라, 가장 중요한 일 하나에 집중했다는 데서 출발한다.</li>
+<li>작은 도미노 하나가 자기보다 큰 도미노를 차례로 넘어뜨리듯, 중요한 일 하나가 연쇄적으로 큰 결과를 만든다고 본다.</li>
+<li>멀티태스킹, 끝없는 의지력, 일과 삶의 완벽한 균형 같은 생각을 성공을 막는 착각으로 꼽는다.</li>
+<li>해결책은 '시간 묶음'이다. 가장 중요한 일에 하루 몇 시간을 미리 떼어 두고 무슨 일이 있어도 지키라고 한다.</li>
+<li>큰 목표에서 거꾸로 내려와 '오늘 할 단 하나'까지 이어지게 묻는 연습을 반복하게 한다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 할 일은 많은데 정작 중요한 일이 밀릴 때</p>
+</div>
+</article>
+
+</div>
+
+<p class="note">요약은 책 내용을 바탕으로 새로 정리한 것이며 원문을 옮긴 것이 아닙니다. 연도는 원서 출간 기준입니다.</p>
+</main>
+
+<div class="dim" id="dim" aria-hidden="true">
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pt">
+<button class="close" type="button" id="close">닫기</button>
+<div class="ph" id="ph"><div class="gl" id="pg"></div><h3 id="pt"></h3><p class="au" id="pa"></p></div>
+<div class="pb" id="pb"></div>
+</div>
+</div>
+
+<footer>
+<div class="wrap">
+<p>주식회사 와이지에스 · 전주시 만성지구</p>
+<p>문의 ygsno1@naver.com</p>
+</div>
+</footer>
+
+<script>
+(function(){
+ var btns=document.querySelectorAll('.genres button'),books=document.querySelectorAll('.book'),cnt=document.getElementById('count');
+ var names={all:'전체',lit:'인문·문학',money:'돈과 부',self:'자기계발'};
+ btns.forEach(function(b){b.addEventListener('click',function(){
+  btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  var g=b.dataset.g,n=0;
+  books.forEach(function(k){var show=g==='all'||k.dataset.g===g;k.style.display=show?'':'none';if(show)n++});
+  cnt.textContent=names[g]+' '+n+'권';
+ })});
+ var dim=document.getElementById('dim'),ph=document.getElementById('ph');
+ function open(k){
+  ph.className='ph '+k.className.split(' ').filter(function(c){return c.indexOf('g-')===0}).join(' ');
+  document.getElementById('pg').textContent=k.querySelector('.gl').textContent;
+  document.getElementById('pt').textContent=k.querySelector('h2').textContent;
+  document.getElementById('pa').textContent=k.querySelector('.au').textContent;
+  document.getElementById('pb').innerHTML=k.querySelector('.detail').innerHTML;
+  dim.classList.add('open');dim.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  dim.querySelector('.panel').scrollTop=0;
+ }
+ function close(){dim.classList.remove('open');dim.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ books.forEach(function(k){
+  k.addEventListener('click',function(){open(k)});
+  k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(k)}});
+ });
+ document.getElementById('close').addEventListener('click',close);
+ dim.addEventListener('click',function(e){if(e.target===dim)close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body>
+</html>
