@@ -21,7 +21,7 @@
 {"@type":"ListItem","position":3,"item":{"@type":"Book","name":"죄와 벌","author":{"@type":"Person","name":"표도르 도스토옙스키"},"genre":"인문·문학"}},
 {"@type":"ListItem","position":4,"item":{"@type":"Book","name":"나르치스와 골드문트","author":{"@type":"Person","name":"헤르만 헤세"},"genre":"인문·문학"}},
 {"@type":"ListItem","position":5,"item":{"@type":"Book","name":"희랍어 시간","author":{"@type":"Person","name":"한강"},"genre":"인문·문학"}},
-{"@type":"ListItem","position":6,"item":{"@type":"Book","name":"사피엔스","author":{"@type":"Person","name":"유발 하라리"},"genre":"인문·문학"}},
+{"@type":"ListItem","position":6,"item":{"@type":"Book","name":"사피엔스","author":{"@type":"Person","name":"유발 하라리"},"genre":"역사·과학"}},
 {"@type":"ListItem","position":7,"item":{"@type":"Book","name":"인생의 짧음에 대하여","author":{"@type":"Person","name":"세네카"},"genre":"인문·문학"}},
 {"@type":"ListItem","position":8,"item":{"@type":"Book","name":"웰씽킹","author":{"@type":"Person","name":"켈리 최"},"genre":"돈과 부"}},
 {"@type":"ListItem","position":9,"item":{"@type":"Book","name":"부의 해답","author":[{"@type":"Person","name":"존 아사라프"},{"@type":"Person","name":"머레이 스미스"}],"genre":"돈과 부"}},
@@ -30,7 +30,9 @@
 {"@type":"ListItem","position":12,"item":{"@type":"Book","name":"역행자","author":{"@type":"Person","name":"자청"},"genre":"자기계발"}},
 {"@type":"ListItem","position":13,"item":{"@type":"Book","name":"원씽","author":[{"@type":"Person","name":"게리 켈러"},{"@type":"Person","name":"제이 파파산"}],"genre":"자기계발"}},
 {"@type":"ListItem","position":14,"item":{"@type":"Book","name":"딱 1년만 미쳐라","author":{"@type":"Person","name":"리치파카(강연주)"},"genre":"자기계발"}},
-{"@type":"ListItem","position":15,"item":{"@type":"Book","name":"당신의 공간은 영원한가","author":{"@type":"Person","name":"양진석"},"genre":"공간·도시"}}
+{"@type":"ListItem","position":15,"item":{"@type":"Book","name":"당신의 공간은 영원한가","author":{"@type":"Person","name":"양진석"},"genre":"공간·도시"}},
+{"@type":"ListItem","position":16,"item":{"@type":"Book","name":"총 균 쇠","author":{"@type":"Person","name":"재레드 다이아몬드"},"genre":"역사·과학"}},
+{"@type":"ListItem","position":17,"item":{"@type":"Book","name":"코스모스","author":{"@type":"Person","name":"칼 세이건"},"genre":"역사·과학"}}
 ]}
 </script>
 <style>
@@ -81,10 +83,11 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .g-lit .spine{background:var(--burgundy)}
 .g-money .spine{background:var(--orange)}
 .g-self .spine{background:var(--navy)}
+.g-sci .spine{background:var(--pink);color:var(--burgundy)}
 .g-space .spine{background:var(--wasabi);color:var(--navy)}
 .info{padding:18px 18px 16px;display:flex;flex-direction:column;flex:1}
 .gl{font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
-.g-lit .gl{color:var(--burgundy)}.g-money .gl{color:var(--orange)}.g-self .gl{color:var(--navy)}.g-space .gl{color:var(--navy)}
+.g-lit .gl{color:var(--burgundy)}.g-money .gl{color:var(--orange)}.g-self .gl{color:var(--navy)}.g-space .gl{color:var(--navy)}.g-sci .gl{color:var(--burgundy)}
 .info h2{font-size:20px;color:var(--navy);margin:0 0 2px;line-height:1.35}
 .au{font-size:14px;color:var(--sub);margin-bottom:10px}
 .one{font-size:15px;color:#333;flex:1;margin:0 0 14px}
@@ -97,7 +100,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .dim.open{display:flex}
 .panel{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:88vh;overflow:auto;position:relative}
 .ph{padding:26px 28px 20px;background:var(--pink-l);border-bottom:4px solid var(--pink)}
-.ph.g-money{border-bottom-color:var(--orange)}.ph.g-self{border-bottom-color:var(--navy)}.ph.g-lit{border-bottom-color:var(--burgundy)}.ph.g-space{border-bottom-color:var(--wasabi)}
+.ph.g-money{border-bottom-color:var(--orange)}.ph.g-self{border-bottom-color:var(--navy)}.ph.g-lit{border-bottom-color:var(--burgundy)}.ph.g-sci{border-bottom-color:var(--pink)}.ph.g-space{border-bottom-color:var(--wasabi)}
 .ph .gl{margin-bottom:4px}
 .ph h3{font-family:'Noto Serif KR',serif;font-size:28px;color:var(--navy);margin:0 0 4px;line-height:1.3}
 .ph .au{margin:0}
@@ -145,13 +148,14 @@ footer p{margin:0 0 4px}
 
 <main class="wrap">
 <div class="genres" role="tablist" aria-label="장르 선택">
-<button class="on" data-g="all">전체<span class="n">15</span></button>
-<button data-g="lit">인문·문학<span class="n">7</span></button>
+<button class="on" data-g="all">전체<span class="n">17</span></button>
+<button data-g="lit">인문·문학<span class="n">6</span></button>
 <button data-g="money">돈과 부<span class="n">3</span></button>
 <button data-g="self">자기계발<span class="n">4</span></button>
+<button data-g="sci">역사·과학<span class="n">3</span></button>
 <button data-g="space">공간·도시<span class="n">1</span></button>
 </div>
-<p class="count" id="count">전체 15권</p>
+<p class="count" id="count">전체 17권</p>
 
 <div class="grid" id="grid">
 
@@ -282,31 +286,6 @@ footer p{margin:0 0 4px}
 </article>
 
 <!-- 돈과 부 -->
-<article class="book g-lit" data-g="lit" tabindex="0">
-<div class="spine">사피엔스</div>
-<div class="info">
-<div class="gl">인문·문학</div>
-<h2>사피엔스</h2>
-<div class="au">유발 하라리 · 2011 (국내 2015)</div>
-<p class="one">힘이 약한 사람이 세상을 차지한 비결은 함께 믿는 이야기였다</p>
-<div class="more"><span>핵심 요약 보기</span></div>
-</div>
-<div class="detail">
-<p class="hook">돈, 나라, 회사… 눈에 보이지 않는 것을 왜 우리는 다 같이 믿을까?</p>
-<div class="quote"><span class="ql">핵심 문장 · 뜻을 살려 정리</span><p class="qt">"사람은 실제로 없는 것을 함께 믿을 수 있어서, 모르는 사람 수만 명과도 손을 잡는다."</p><p class="qn">이 책 전체를 꿰는 생각. 돈과 회사와 나라가 모두 이 힘 위에 서 있다고 본다.</p></div>
-<h4>핵심 요약</h4>
-<ol>
-<li>인류의 역사를 세 번의 큰 변화로 나눈다. 생각의 변화(인지혁명), 농사의 시작(농업혁명), 과학의 발전(과학혁명)이다.</li>
-<li>몸집도 힘도 약했던 사피엔스가 다른 인류를 밀어내고 살아남은 이유를 말과 상상력에서 찾는다.</li>
-<li>돈, 종교, 국가, 법인 같은 것은 사람들이 함께 믿기로 한 이야기이고, 이 이야기 덕분에 큰 무리가 함께 움직일 수 있었다고 설명한다.</li>
-<li>농업혁명은 먹을 것을 늘렸지만 개인의 삶은 더 고되게 만들었을 수 있다며, 발전이 곧 행복은 아니라고 묻는다.</li>
-<li>돈은 서로 모르는 사람 사이에서도 통하는 가장 강한 믿음의 체계라고 본다.</li>
-<li>마지막에는 과학이 인간 자신을 바꾸는 시대에 우리는 무엇을 원해야 하는지 질문을 남긴다.</li>
-</ol>
-<p class="for"><b>이럴 때 읽기</b> 세상 돌아가는 큰 그림을 한 번에 잡고 싶을 때</p>
-</div>
-</article>
-
 <article class="book g-lit" data-g="lit" tabindex="0">
 <div class="spine">인생의 짧음에 대하여</div>
 <div class="info">
@@ -507,6 +486,81 @@ footer p{margin:0 0 4px}
 </div>
 </article>
 
+<article class="book g-sci" data-g="sci" tabindex="0">
+<div class="spine">사피엔스</div>
+<div class="info">
+<div class="gl">역사·과학</div>
+<h2>사피엔스</h2>
+<div class="au">유발 하라리 · 2011 (국내 2015)</div>
+<p class="one">힘이 약한 사람이 세상을 차지한 비결은 함께 믿는 이야기였다</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">돈, 나라, 회사… 눈에 보이지 않는 것을 왜 우리는 다 같이 믿을까?</p>
+<div class="quote"><span class="ql">핵심 문장 · 뜻을 살려 정리</span><p class="qt">"사람은 실제로 없는 것을 함께 믿을 수 있어서, 모르는 사람 수만 명과도 손을 잡는다."</p><p class="qn">이 책 전체를 꿰는 생각. 돈과 회사와 나라가 모두 이 힘 위에 서 있다고 본다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>인류의 역사를 세 번의 큰 변화로 나눈다. 생각의 변화(인지혁명), 농사의 시작(농업혁명), 과학의 발전(과학혁명)이다.</li>
+<li>몸집도 힘도 약했던 사피엔스가 다른 인류를 밀어내고 살아남은 이유를 말과 상상력에서 찾는다.</li>
+<li>돈, 종교, 국가, 법인 같은 것은 사람들이 함께 믿기로 한 이야기이고, 이 이야기 덕분에 큰 무리가 함께 움직일 수 있었다고 설명한다.</li>
+<li>농업혁명은 먹을 것을 늘렸지만 개인의 삶은 더 고되게 만들었을 수 있다며, 발전이 곧 행복은 아니라고 묻는다.</li>
+<li>돈은 서로 모르는 사람 사이에서도 통하는 가장 강한 믿음의 체계라고 본다.</li>
+<li>마지막에는 과학이 인간 자신을 바꾸는 시대에 우리는 무엇을 원해야 하는지 질문을 남긴다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 세상 돌아가는 큰 그림을 한 번에 잡고 싶을 때</p>
+</div>
+</article>
+
+<article class="book g-sci" data-g="sci" tabindex="0">
+<div class="spine">총 균 쇠</div>
+<div class="info">
+<div class="gl">역사·과학</div>
+<h2>총 균 쇠</h2>
+<div class="au">재레드 다이아몬드 · 1997</div>
+<p class="one">어떤 나라는 부자가 되고 어떤 나라는 정복당한 진짜 이유는 땅에 있었다</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">왜 유럽이 아메리카를 정복했고, 그 반대는 일어나지 않았을까?</p>
+<div class="quote"><span class="ql">책의 출발 질문 · 뜻을 살려 옮김</span><p class="qt">"당신들 백인은 그렇게 많은 물건을 만들어 왔는데, 왜 우리에게는 우리만의 물건이 없습니까?"</p><p class="qn">뉴기니의 정치인 얄리가 저자에게 던진 질문. 이 책 전체가 이 물음에 대한 25년짜리 답이다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>저자는 생물학·지리학·역사학을 넘나드는 학자로, 이 책으로 1998년 퓰리처상을 받았다.</li>
+<li>나라 사이의 빈부와 힘의 차이는 사람의 능력이나 인종 때문이 아니라 환경 때문이라고 결론 내린다.</li>
+<li>출발점은 농사다. 기르기 좋은 곡식과 길들이기 좋은 가축이 많았던 지역이 먼저 먹을 것을 넉넉히 쌓았다.</li>
+<li>먹을 것이 남자 사람이 늘고, 농사짓지 않는 군인·장인·관리가 생기면서 국가와 무기(총, 쇠)가 발전했다.</li>
+<li>가축과 함께 살며 생긴 전염병(균)에 유럽인은 면역이 생겼고, 이 병이 정복 때 원주민을 칼보다 더 많이 쓰러뜨렸다.</li>
+<li>동서로 길게 뻗은 유라시아는 기후가 비슷해 작물과 기술이 빨리 퍼졌고, 남북으로 긴 아메리카와 아프리카는 그러지 못했다고 설명한다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 세계 역사의 큰 흐름을 한 가지 원리로 꿰어 보고 싶을 때</p>
+</div>
+</article>
+
+<article class="book g-sci" data-g="sci" tabindex="0">
+<div class="spine">코스모스</div>
+<div class="info">
+<div class="gl">역사·과학</div>
+<h2>코스모스</h2>
+<div class="au">칼 세이건 · 1980</div>
+<p class="one">우주를 알면 사람과 지구가 얼마나 귀한지 보인다</p>
+<div class="more"><span>핵심 요약 보기</span></div>
+</div>
+<div class="detail">
+<p class="hook">밤하늘의 별과 우리 몸은 정말 같은 재료로 만들어졌을까?</p>
+<div class="quote"><span class="ql">책 속 문장 · 첫 문장, 우리말로 옮김</span><p class="qt">"코스모스는 지금 있는 모든 것, 과거에 있었던 모든 것, 앞으로 있을 모든 것이다."</p><p class="qn">책을 여는 첫 문장. 우주를 공부하는 일이 곧 우리 자신을 공부하는 일이라는 선언이다.</p></div>
+<h4>핵심 요약</h4>
+<ol>
+<li>천문학자 칼 세이건이 1980년 TV 다큐멘터리와 함께 쓴 책으로, 영어로 나온 과학책 가운데 가장 많이 팔린 책으로 꼽힌다.</li>
+<li>어려운 수식 없이 별, 행성, 생명의 탄생을 이야기처럼 풀어 준다.</li>
+<li>우리 몸을 이루는 원소는 아주 오래전 별 속에서 만들어졌다. 사람은 별의 재료로 만든 존재라는 것이다.</li>
+<li>고대 그리스의 학자부터 케플러, 뉴턴까지, 사람들이 우주를 알아 온 과정을 함께 보여 준다.</li>
+<li>과학은 정답을 외우는 것이 아니라 끝까지 의심하고 확인하는 태도라고 강조한다.</li>
+<li>광대한 우주에서 지구는 아주 작고 귀하다. 그래서 전쟁과 파괴를 멈추고 지구를 지켜야 한다고 호소한다.</li>
+</ol>
+<p class="for"><b>이럴 때 읽기</b> 눈앞의 일에 갇힌 시야를 크게 넓히고 싶을 때</p>
+</div>
+</article>
+
 <article class="book g-space" data-g="space" tabindex="0">
 <div class="spine">당신의 공간은 영원한가</div>
 <div class="info">
@@ -555,7 +609,7 @@ footer p{margin:0 0 4px}
 <script>
 (function(){
  var btns=document.querySelectorAll('.genres button'),books=document.querySelectorAll('.book'),cnt=document.getElementById('count');
- var names={all:'전체',lit:'인문·문학',money:'돈과 부',self:'자기계발',space:'공간·도시'};
+ var names={all:'전체',lit:'인문·문학',money:'돈과 부',self:'자기계발',space:'공간·도시',sci:'역사·과학'};
  btns.forEach(function(b){b.addEventListener('click',function(){
   btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
   var g=b.dataset.g,n=0;
