@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>접수 관리 | ㈜와이지에스</title>
+<title>접수 관리 | 일신건영</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="intake.css">
 </head>
 <body>
-<header><div class="hd" style="max-width:1100px"><img src="logo2.png" alt="YGS"><span>접수 관리 (대표 전용)</span></div></header>
+<header><div class="hd" style="max-width:1100px"><img src="ilsin-logo.png" alt="일신건영"><span>접수 관리 (대표 전용)</span></div></header>
 <main class="wide" style="max-width:1100px">
 
   <div class="card" id="login" style="max-width:480px;margin:40px auto">
@@ -128,9 +128,9 @@ function render() {
     }
     function renderRows() {
       const l = list();
-      holder.replaceChildren(table(["접수번호", "접수 시각", "소개 중개소", "고객", "연락처"], l.map((c) => {
+      holder.replaceChildren(table(["접수번호", "접수 시각", "소개 중개소", "고객", "연락처", "생년월일"], l.map((c) => {
         const tr = el("tr");
-        ["S-" + String(c.id).padStart(4, "0"), fmt(c.created_at), c.shop, c.cname, ph(c.cphone)].forEach((x) => tr.append(td(x)));
+        ["S-" + String(c.id).padStart(4, "0"), fmt(c.created_at), c.shop, c.cname, ph(c.cphone), c.birth || "-"].forEach((x) => tr.append(td(x)));
         return tr;
       })));
     }
@@ -150,8 +150,8 @@ function render() {
 
 function csv(rows) {
   const safe = (s) => { s = String(s); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-  const lines = [["접수번호", "접수시각", "소개중개소", "고객", "연락처"].map(safe).join(",")];
-  rows.forEach((c) => lines.push(["S-" + String(c.id).padStart(4, "0"), fmt(c.created_at), c.shop, c.cname, ph(c.cphone)].map(safe).join(",")));
+  const lines = [["접수번호", "접수시각", "소개중개소", "고객", "연락처", "생년월일"].map(safe).join(",")];
+  rows.forEach((c) => lines.push(["S-" + String(c.id).padStart(4, "0"), fmt(c.created_at), c.shop, c.cname, ph(c.cphone), c.birth ? "'" + c.birth : ""].map(safe).join(",")));
   const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const a = el("a", { href: URL.createObjectURL(blob), download: "서서학동_접수명단.csv" });
   document.body.append(a); a.click(); a.remove();
