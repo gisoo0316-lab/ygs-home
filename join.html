@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>서서학동 현장 중개소 등록 신청 | ㈜와이지에스</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="intake.css">
+</head>
+<body>
+<header><div class="hd"><img src="logo2.png" alt="YGS"><span>서서학동 현장</span></div></header>
+<main>
+  <div class="card" id="formCard">
+    <div class="kicker">REGISTER</div>
+    <h1>중개소 등록 신청</h1>
+    <p class="lead">세 가지만 적어 주세요. 확인 후 전용 접수 링크를 문자로 보내드립니다.</p>
+
+    <form id="f" autocomplete="on" novalidate>
+      <label class="f" for="shop">중개사무소 상호</label>
+      <input type="text" id="shop" name="shop" maxlength="40" placeholder="예) 전주 행복공인중개사" required>
+
+      <label class="f" for="rep">대표자 성함</label>
+      <input type="text" id="rep" name="rep" maxlength="20" placeholder="예) 홍길동" required>
+
+      <label class="f" for="phone">휴대폰 번호</label>
+      <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" required>
+      <div class="hint">접수 링크를 이 번호로 보내드립니다.</div>
+
+      <div class="consent">
+        <label><input type="checkbox" id="agree"> 개인정보 수집·이용에 동의합니다 (필수)</label>
+        <p>항목: 상호, 대표자 성함, 휴대폰 번호 / 목적: 서서학동 현장 소개 접수 중개소 등록 및 연락 / 보관: 분양 종료 후 1년 뒤 삭제. 동의하지 않으면 등록이 어렵습니다.</p>
+      </div>
+      <div class="consent">
+        <label><input type="checkbox" id="pledge"> 고객 정보를 올릴 때 고객에게 먼저 동의를 받겠습니다 (필수)</label>
+      </div>
+
+      <div class="err" id="err"></div>
+      <button class="btn" id="go" type="submit">등록 신청하기</button>
+    </form>
+  </div>
+
+  <div class="card" id="doneCard" style="display:none">
+    <div class="done">
+      <div class="big">신청이 <span>끝났습니다!</span></div>
+      <div class="box">확인 후 <b>전용 접수 링크</b>를 문자로 보내드립니다.<br>잠시만 기다려 주세요.</div>
+    </div>
+  </div>
+</main>
+<div class="foot">㈜와이지에스 · 문의 전화 063-222-0140</div>
+
+<script src="intake-config.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$("phone").addEventListener("input", (e) => {
+  const d = e.target.value.replace(/\D/g, "").slice(0, 11);
+  e.target.value = d.length > 7 ? d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7) : d.length > 3 ? d.slice(0,3)+"-"+d.slice(3) : d;
+});
+function showErr(m){ const e=$("err"); e.textContent=m; e.style.display="block"; }
+$("f").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  $("err").style.display = "none";
+  const shop = $("shop").value.trim(), rep = $("rep").value.trim(), phone = $("phone").value.replace(/\D/g,"");
+  if (!shop) return showErr("중개사무소 상호를 적어 주세요.");
+  if (!rep) return showErr("대표자 성함을 적어 주세요.");
+  if (!/^01[016789]\d{7,8}$/.test(phone)) return showErr("휴대폰 번호를 다시 확인해 주세요.");
+  if (!$("agree").checked || !$("pledge").checked) return showErr("두 가지 동의에 모두 체크해 주세요.");
+  $("go").disabled = true;
+  try {
+    await window.intakeCall("/api/apply", { shop, rep, phone, agree: true, pledge: true });
+    $("formCard").style.display = "none";
+    $("doneCard").style.display = "block";
+    window.scrollTo(0, 0);
+  } catch (e) {
+    showErr(e.message);
+    $("go").disabled = false;
+  }
+});
+</script>
+</body>
+</html>

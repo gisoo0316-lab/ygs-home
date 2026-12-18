@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>서서학동 현장 고객 접수 | ㈜와이지에스</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="intake.css">
+</head>
+<body>
+<header><div class="hd"><img src="logo2.png" alt="YGS"><span>서서학동 현장</span></div></header>
+<main>
+  <div class="card" id="formCard">
+    <div class="kicker" id="who">CUSTOMER</div>
+    <h1>고객 접수</h1>
+    <p class="lead">고객님 성함과 연락처만 넣으세요.</p>
+
+    <form id="f" autocomplete="off" novalidate>
+      <label class="f" for="cname">고객 성함</label>
+      <input type="text" id="cname" maxlength="20" placeholder="예) 김영희" required>
+
+      <label class="f" for="cphone">고객 휴대폰 번호</label>
+      <input type="tel" id="cphone" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" required>
+
+      <div class="consent">
+        <label><input type="checkbox" id="agree"> 고객에게 개인정보 수집·이용 동의를 받았습니다 (필수)</label>
+        <p>항목: 성함, 휴대폰 번호 / 목적: 서서학동 현장 분양 안내 및 소개 접수 확인 / 보관: 분양 종료 후 1년 뒤 삭제.</p>
+      </div>
+
+      <div class="err" id="err"></div>
+      <button class="btn" id="go" type="submit">고객 등록하기</button>
+    </form>
+  </div>
+
+  <div class="card" id="doneCard" style="display:none">
+    <div class="done">
+      <div class="big">접수가 <span>끝났습니다!</span></div>
+      <div class="box">접수번호 <b id="no"></b><br>접수 시각 <b id="at"></b></div>
+      <button class="btn navy" id="again" type="button">고객 한 명 더 등록하기</button>
+    </div>
+  </div>
+
+  <div class="card" id="badCard" style="display:none">
+    <h1>링크를 확인해 주세요</h1>
+    <p class="lead">이 주소는 사용할 수 없습니다. 문자로 받으신 링크를 다시 눌러 주세요. 계속 안 되면 063-222-0140으로 연락 주세요.</p>
+  </div>
+</main>
+<div class="foot">㈜와이지에스 · 문의 전화 063-222-0140</div>
+
+<script src="intake-config.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const key = new URLSearchParams(location.search).get("k") || "";
+function showErr(m){ const e=$("err"); e.textContent=m; e.style.display="block"; }
+$("cphone").addEventListener("input", (e) => {
+  const d = e.target.value.replace(/\D/g, "").slice(0, 11);
+  e.target.value = d.length > 7 ? d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7) : d.length > 3 ? d.slice(0,3)+"-"+d.slice(3) : d;
+});
+(async () => {
+  try {
+    const info = await window.intakeCall("/api/info?k=" + encodeURIComponent(key));
+    $("who").textContent = info.shop;
+  } catch (e) {
+    $("formCard").style.display = "none";
+    $("badCard").style.display = "block";
+  }
+})();
+$("again").addEventListener("click", () => {
+  $("cname").value = ""; $("cphone").value = ""; $("agree").checked = false;
+  $("doneCard").style.display = "none"; $("formCard").style.display = "block";
+  $("go").disabled = false; window.scrollTo(0, 0); $("cname").focus();
+});
+$("f").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  $("err").style.display = "none";
+  const cname = $("cname").value.trim(), cphone = $("cphone").value.replace(/\D/g,"");
+  if (!cname) return showErr("고객 성함을 적어 주세요.");
+  if (!/^01[016789]\d{7,8}$/.test(cphone)) return showErr("고객 휴대폰 번호를 다시 확인해 주세요.");
+  if (!$("agree").checked) return showErr("고객 동의 확인에 체크해 주세요.");
+  $("go").disabled = true;
+  try {
+    const r = await window.intakeCall("/api/submit", { k: key, cname, cphone, agree: true });
+    $("no").textContent = r.no;
+    $("at").textContent = new Date(r.at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    $("formCard").style.display = "none";
+    $("doneCard").style.display = "block";
+    window.scrollTo(0, 0);
+  } catch (e) {
+    showErr(e.message);
+    $("go").disabled = false;
+  }
+});
+</script>
+</body>
+</html>

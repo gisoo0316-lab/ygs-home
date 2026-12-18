@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>접수 관리 | ㈜와이지에스</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="intake.css">
+</head>
+<body>
+<header><div class="hd" style="max-width:1100px"><img src="logo2.png" alt="YGS"><span>접수 관리 (대표 전용)</span></div></header>
+<main class="wide" style="max-width:1100px">
+
+  <div class="card" id="login" style="max-width:480px;margin:40px auto">
+    <h1>관리자 로그인</h1>
+    <label class="f" for="pw">비밀번호</label>
+    <input type="password" id="pw" autocomplete="current-password">
+    <div class="err" id="lerr"></div>
+    <button class="btn navy" id="lgo" type="button">들어가기</button>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="tabs" id="tabs">
+      <button data-t="wait" class="on">신청 대기 <span id="nWait"></span></button>
+      <button data-t="brk">중개소 목록</button>
+      <button data-t="cus">접수 고객</button>
+      <button data-t="dup">중복 시도</button>
+    </div>
+    <div class="tools">
+      <button class="btn sm navy" id="reload" type="button">새로고침</button>
+      <span id="stamp" style="font-size:14px;color:#4A5160"></span>
+    </div>
+    <div id="view"></div>
+  </div>
+</main>
+
+<script src="intake-config.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let token = sessionStorage.getItem("ygs_admin") || "";
+let data = { brokers: [], customers: [], dups: [] };
+let tab = "wait";
+let filterShop = "", q = "";
+
+const fmt = (iso) => new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "2-digit", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+const ph = (p) => p.length === 11 ? p.slice(0,3)+"-"+p.slice(3,7)+"-"+p.slice(7) : p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6);
+const linkOf = (code) => location.origin + "/send.html?k=" + code;
+
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  Object.assign(e, props || {});
+  for (const k of kids) e.append(k);
+  return e;
+}
+function table(heads, rows) {
+  if (!rows.length) return el("div", { className: "empty", textContent: "아직 내용이 없습니다." });
+  const t = el("table");
+  const tr = el("tr"); heads.forEach((h) => tr.append(el("th", { textContent: h }))); t.append(el("thead", {}, tr));
+  const tb = el("tbody"); rows.forEach((r) => tb.append(r)); t.append(tb);
+  const w = el("div"); w.style.overflowX = "auto"; w.append(t); return w;
+}
+function td(x) { const c = el("td"); if (x instanceof Node) c.append(x); else c.textContent = x; return c; }
+function tag(s) {
+  const m = { pending: ["wait", "대기"], approved: ["ok", "승인"], blocked: ["no", "차단"] }[s];
+  return el("span", { className: "tag " + m[0], textContent: m[1] });
+}
+async function act(path, body) {
+  try { return await window.intakeCall(path, body, token); }
+  catch (e) { if (e.status === 401) { logout(); } alert(e.message); throw e; }
+}
+function copy(text, btn) {
+  navigator.clipboard.writeText(text).then(() => { const o = btn.textContent; btn.textContent = "복사됨"; setTimeout(() => (btn.textContent = o), 1200); });
+}
+
+function render() {
+  const wait = data.brokers.filter((b) => b.status === "pending");
+  $("nWait").textContent = wait.length ? "(" + wait.length + ")" : "";
+  [...$("tabs").children].forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
+  const v = $("view"); v.replaceChildren();
+
+  if (tab === "wait") {
+    v.append(table(["신청 시각", "상호", "대표자", "휴대폰", ""], wait.map((b) => {
+      const tr = el("tr");
+      const ok = el("button", { className: "btn sm", textContent: "승인", onclick: async () => { await act("/api/admin/approve", { id: b.id }); await load(); tab = "brk"; render(); } });
+      const no = el("button", { className: "btn sm navy", textContent: "차단", style: "margin-left:6px", onclick: async () => { if (confirm("차단할까요?")) { await act("/api/admin/block", { id: b.id }); await load(); } } });
+      [fmt(b.created_at), b.shop, b.rep, ph(b.phone)].forEach((x) => tr.append(td(x)));
+      tr.append(td(el("span", {}, ok, no)));
+      return tr;
+    })));
+  }
+
+  if (tab === "brk") {
+    const rows = data.brokers.filter((b) => b.status !== "pending").map((b) => {
+      const tr = el("tr");
+      const cnt = data.customers.filter((c) => c.broker_id === b.id).length;
+      [b.shop, b.rep, ph(b.phone)].forEach((x) => tr.append(td(x)));
+      tr.append(td(tag(b.status)));
+      tr.append(td(cnt + "명"));
+      const box = el("span");
+      if (b.status === "approved") {
+        const msg = "[YGS] " + b.shop + " 대표님, 서서학동 현장 고객 접수 전용 링크입니다. 고객 이름과 연락처만 넣으시면 됩니다.\n" + linkOf(b.code);
+        box.append(el("button", { className: "btn sm", textContent: "문자 문구 복사", onclick: (e) => copy(msg, e.target) }));
+        box.append(el("button", { className: "btn sm navy", style: "margin-left:6px", textContent: "차단", onclick: async () => { if (confirm(b.shop + " 접수 링크를 막을까요?")) { await act("/api/admin/block", { id: b.id }); await load(); } } }));
+      } else {
+        box.append(el("button", { className: "btn sm", textContent: "다시 승인", onclick: async () => { await act("/api/admin/approve", { id: b.id }); await load(); } }));
+      }
+      tr.append(td(box));
+      return tr;
+    });
+    v.append(table(["상호", "대표자", "휴대폰", "상태", "접수", ""], rows));
+  }
+
+  if (tab === "cus") {
+    const shops = [...new Set(data.customers.map((c) => c.shop))];
+    const sel = el("select"); sel.append(el("option", { value: "", textContent: "전체 중개소" }));
+    shops.forEach((s) => sel.append(el("option", { value: s, textContent: s, selected: s === filterShop })));
+    sel.onchange = () => { filterShop = sel.value; render(); };
+    const inp = el("input", { type: "text", placeholder: "이름·번호 검색", value: q });
+    inp.oninput = () => { q = inp.value; renderRows(); };
+    const dl = el("button", { className: "btn sm", textContent: "엑셀(CSV) 내려받기", onclick: () => csv(list()) });
+    const pg = el("button", { className: "btn sm navy", textContent: "보관기간 지난 자료 삭제", onclick: purge });
+    v.append(el("div", { className: "tools" }, sel, inp, dl, pg));
+    const holder = el("div", { id: "rows" }); v.append(holder);
+    function list() {
+      const s = q.replace(/\D/g, "");
+      return data.customers.filter((c) => (!filterShop || c.shop === filterShop) && (!q || c.cname.includes(q) || (s && c.cphone.includes(s))));
+    }
+    function renderRows() {
+      const l = list();
+      holder.replaceChildren(table(["접수번호", "접수 시각", "소개 중개소", "고객", "연락처"], l.map((c) => {
+        const tr = el("tr");
+        ["S-" + String(c.id).padStart(4, "0"), fmt(c.created_at), c.shop, c.cname, ph(c.cphone)].forEach((x) => tr.append(td(x)));
+        return tr;
+      })));
+    }
+    renderRows();
+  }
+
+  if (tab === "dup") {
+    v.append(el("p", { textContent: "이미 접수된 번호를 다른 곳에서 또 올린 기록입니다. 먼저 접수한 곳은 접수 고객 탭에서 확인합니다.", style: "font-size:16px;color:#4A5160" }));
+    v.append(table(["시도 시각", "시도한 중개소", "고객", "연락처", "먼저 접수한 곳"], data.dups.map((d) => {
+      const first = data.customers.find((c) => c.cphone === d.cphone);
+      const tr = el("tr");
+      [fmt(d.created_at), d.shop, d.cname, ph(d.cphone), first ? first.shop + " (" + fmt(first.created_at) + ")" : "-"].forEach((x) => tr.append(td(x)));
+      return tr;
+    })));
+  }
+}
+
+function csv(rows) {
+  const safe = (s) => { s = String(s); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const lines = [["접수번호", "접수시각", "소개중개소", "고객", "연락처"].map(safe).join(",")];
+  rows.forEach((c) => lines.push(["S-" + String(c.id).padStart(4, "0"), fmt(c.created_at), c.shop, c.cname, ph(c.cphone)].map(safe).join(",")));
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: "서서학동_접수명단.csv" });
+  document.body.append(a); a.click(); a.remove();
+}
+async function purge() {
+  const d = prompt("며칠이 지난 고객 자료를 지울까요? (보관 1년 = 365)", "365");
+  if (!d) return;
+  if (!confirm(d + "일이 지난 접수 자료를 영구 삭제합니다. 되돌릴 수 없습니다. 진행할까요?")) return;
+  const r = await act("/api/admin/purge", { days: Number(d) });
+  alert(r.deleted + "건 삭제했습니다.");
+  await load();
+}
+async function load() {
+  data = await act("/api/admin/data");
+  $("stamp").textContent = "불러온 시각 " + fmt(new Date().toISOString());
+  render();
+}
+function logout() { token = ""; sessionStorage.removeItem("ygs_admin"); $("app").style.display = "none"; $("login").style.display = "block"; }
+function enter() { $("login").style.display = "none"; $("app").style.display = "block"; load().catch(() => {}); }
+
+$("tabs").onclick = (e) => { if (e.target.dataset.t) { tab = e.target.dataset.t; render(); } };
+$("reload").onclick = () => load();
+$("lgo").onclick = async () => {
+  $("lerr").style.display = "none";
+  try {
+    const r = await window.intakeCall("/api/admin/login", { password: $("pw").value });
+    token = r.token; sessionStorage.setItem("ygs_admin", token); $("pw").value = ""; enter();
+  } catch (e) { $("lerr").textContent = e.message; $("lerr").style.display = "block"; }
+};
+$("pw").addEventListener("keydown", (e) => { if (e.key === "Enter") $("lgo").click(); });
+if (token) enter();
+</script>
+</body>
+</html>
