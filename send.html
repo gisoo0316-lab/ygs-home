@@ -29,13 +29,9 @@
       <label class="f" for="cphone">고객 휴대폰 번호</label>
       <input type="tel" id="cphone" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" required>
 
-      <label class="f" for="birth">주민번호 앞 6자리 (생년월일)</label>
-      <input type="tel" id="birth" inputmode="numeric" maxlength="6" placeholder="예) 650312" required>
-      <div class="hint">뒷자리는 받지 않습니다. 앞 6자리만 넣으세요.</div>
-
       <div class="consent">
         <label><input type="checkbox" id="agree"> 고객에게 개인정보 수집·이용 동의를 받았습니다 (필수)</label>
-        <p>항목: 성함, 휴대폰 번호, 주민번호 앞 6자리(생년월일) / 목적: 서서학동 현장 분양 안내 및 소개 접수 확인 / 보관: 분양 종료 후 1년 뒤 삭제.</p>
+        <p>항목: 성함, 휴대폰 번호 / 목적: 서서학동 현장 분양 안내 및 소개 접수 확인 / 보관: 분양 종료 후 1년 뒤 삭제.</p>
       </div>
 
       <div class="err" id="err"></div>
@@ -77,7 +73,7 @@ $("cphone").addEventListener("input", (e) => {
   }
 })();
 $("again").addEventListener("click", () => {
-  $("cname").value = ""; $("cphone").value = ""; $("birth").value = ""; $("agree").checked = false;
+  $("cname").value = ""; $("cphone").value = ""; $("agree").checked = false;
   $("doneCard").style.display = "none"; $("formCard").style.display = "block";
   $("go").disabled = false; window.scrollTo(0, 0); $("cname").focus();
 });
@@ -86,13 +82,11 @@ $("f").addEventListener("submit", async (ev) => {
   $("err").style.display = "none";
   const cname = $("cname").value.trim(), cphone = $("cphone").value.replace(/\D/g,"");
   if (!cname) return showErr("고객 성함을 적어 주세요.");
-  const birth = $("birth").value.replace(/\D/g,"");
-  if(!/^\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.test(birth)) return showErr("주민번호 앞 6자리를 다시 확인해 주세요.");
   if (!/^01[016789]\d{7,8}$/.test(cphone)) return showErr("고객 휴대폰 번호를 다시 확인해 주세요.");
   if (!$("agree").checked) return showErr("고객 동의 확인에 체크해 주세요.");
   $("go").disabled = true;
   try {
-    const r = await window.intakeCall("/api/submit", { k: key, cname, cphone, birth, agree: true });
+    const r = await window.intakeCall("/api/submit", { k: key, cname, cphone, agree: true });
     $("no").textContent = r.no;
     $("at").textContent = new Date(r.at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
     $("formCard").style.display = "none";

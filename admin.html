@@ -128,9 +128,9 @@ function render() {
     }
     function renderRows() {
       const l = list();
-      holder.replaceChildren(table(["접수번호", "접수 시각", "소개 중개소", "고객", "연락처", "생년월일"], l.map((c) => {
+      holder.replaceChildren(table(["접수번호", "접수 시각", "소개 중개소", "고객", "연락처"], l.map((c) => {
         const tr = el("tr");
-        ["S-" + String(c.id).padStart(4, "0"), fmt(c.created_at), c.shop, c.cname, ph(c.cphone), c.birth || "-"].forEach((x) => tr.append(td(x)));
+        ["S-" + String(c.id).padStart(4, "0"), fmt(c.created_at), c.shop, c.cname, ph(c.cphone)].forEach((x) => tr.append(td(x)));
         return tr;
       })));
     }
@@ -150,8 +150,8 @@ function render() {
 
 function csv(rows) {
   const safe = (s) => { s = String(s); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-  const lines = [["접수번호", "접수시각", "소개중개소", "고객", "연락처", "생년월일"].map(safe).join(",")];
-  rows.forEach((c) => lines.push(["S-" + String(c.id).padStart(4, "0"), fmt(c.created_at), c.shop, c.cname, ph(c.cphone), c.birth ? "'" + c.birth : ""].map(safe).join(",")));
+  const lines = [["접수번호", "접수시각", "소개중개소", "고객", "연락처"].map(safe).join(",")];
+  rows.forEach((c) => lines.push(["S-" + String(c.id).padStart(4, "0"), fmt(c.created_at), c.shop, c.cname, ph(c.cphone)].map(safe).join(",")));
   const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const a = el("a", { href: URL.createObjectURL(blob), download: "서서학동_접수명단.csv" });
   document.body.append(a); a.click(); a.remove();
